@@ -65,7 +65,7 @@ jobs:
       matrix:
         check:
           - {name: "ruff-format", cmd: "ruff version && ruff format --check src tests tools"}
-          - {name: "pylint", cmd: "pylint --version && pylint ./src ./tests"}  # configuration via pyproject.toml
+          - {name: "pylint", cmd: "pylint --version && pylint --jobs 0 ./src ./tests"}  # configuration via pyproject.toml; --jobs 0: runners aren't shared
           - {name: "ruff", cmd: "ruff version && ruff check src tests tools"}
           - {name: "mypy", install: ".[typecheck]", cmd: "mypy --version && mypy --strict src tests"}
           - {name: "no-url-deps", cmd: "python tools/check_no_url_deps.py"}

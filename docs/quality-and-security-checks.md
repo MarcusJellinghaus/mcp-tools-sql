@@ -69,8 +69,10 @@ strict and a runtime import of every module against upstream main of mcp-coder-u
 ## Pylint
 
 Errors and warnings; `C` and `R` are off except `R0401` (cyclic imports). Runs alongside
-ruff because ruff does not fully cover pylint. CI job `pylint`. See
-[`pyproject.toml`](../pyproject.toml) `[tool.pylint.messages_control]`.
+ruff because ruff does not fully cover pylint. CI job `pylint` runs on every push with
+`--jobs 0`. It is not part of the local check gates: run `run_pylint_check` only when CI
+reports a finding or when asked. See [`pyproject.toml`](../pyproject.toml)
+`[tool.pylint.messages_control]`.
 
 ## Architecture
 
