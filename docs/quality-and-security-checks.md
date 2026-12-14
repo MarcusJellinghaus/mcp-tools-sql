@@ -40,9 +40,9 @@ files. Modelled on mcp_coder's `docs/repository-setup/quality-and-security-check
 ## Lint
 
 ruff, rule set in [`pyproject.toml`](../pyproject.toml) `[tool.ruff.lint]`: `D` (Google
-convention), `ANN`, selected `DOC`, `SIM`, `E`, `F`, `C4`, `B`, `S`, `UP`, `I`, `PLW1510`
-and `PLE2502`. `TRY`, `EM` and the rest of `PL` were rejected in mcp_coder (#1172, #1181);
-`PL` is not selected wholesale because it would re-enable pylint's disabled `R` category.
+convention), `ANN`, selected `DOC`, `SIM`, `E`, `F`, `C4`, `B`, `S`, `UP`, `I`, `PLE` and
+`PLW` (not `PL` as a whole: it would enable `PLR`; pylint `W0603` is owned by ruff
+`PLW0603`). `TRY`, `EM` and the rest of `PL` were rejected in mcp_coder (#1172, #1181).
 
 Gotcha: `explicit-preview-rules = true`, so preview rules fire only when selected by exact
 code. A bare `DOC` or `SIM905`-style prefix enforces nothing; list `DOC201`, `SIM905` etc.
