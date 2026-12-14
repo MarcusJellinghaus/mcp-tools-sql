@@ -15,7 +15,7 @@ allowed-tools:
   - "Bash(git push --force-with-lease *)"
   - mcp__mcp-tools-py__run_format_code
   - mcp__mcp-workspace__get_base_branch
-  - mcp__mcp-tools-py__run_pylint_check
+  - mcp__mcp-tools-py__run_ruff_check
   - mcp__mcp-tools-py__run_pytest_check
   - mcp__mcp-tools-py__run_mypy_check
   - mcp__mcp-workspace__read_file
@@ -70,7 +70,7 @@ If the base branch is not `main` or `master`, ask the user to confirm before pro
    - Verify no conflict markers remain
    - `git add <file>`
    - `git rebase --continue`
-4. Run code checks: `mcp__mcp-tools-py__run_pytest_check`, `mcp__mcp-tools-py__run_pylint_check`, `mcp__mcp-tools-py__run_mypy_check`
+4. Run code checks: `mcp__mcp-tools-py__run_pytest_check`, `mcp__mcp-tools-py__run_ruff_check`, `mcp__mcp-tools-py__run_mypy_check`
 5. Fix any issues from merge
 6. Report summary and ask for user confirmation
 7. `git push --force-with-lease`

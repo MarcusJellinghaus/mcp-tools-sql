@@ -59,12 +59,14 @@ Sibling repos are readable in full via the reference tools and `git` with `refer
 After making code changes, run:
 
 ```
-mcp__mcp-tools-py__run_pylint_check
-mcp__mcp-tools-py__run_pytest_check
 mcp__mcp-tools-py__run_mypy_check
+mcp__mcp-tools-py__run_ruff_check
+mcp__mcp-tools-py__run_pytest_check
 ```
 
 All checks must pass before proceeding.
+
+**Pylint:** runs in CI only, on every push — not per change, and not in the local check gates (`implement_final`, `mcp-coder rebase`). Run `mcp__mcp-tools-py__run_pylint_check` only when CI reports a pylint finding, or when the issue or the user asks for it. A check list in a plan step or tracker sub-task does not count as asking.
 
 **Ruff:** use `mcp__mcp-tools-py__run_ruff_check`. Do not call `ruff` directly.
 
