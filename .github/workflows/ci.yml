@@ -225,9 +225,11 @@ jobs:
           TEST_PG_PASSWORD: testpass
           TEST_PG_DB: testdb
           COVERAGE_FILE: .coverage.postgresql
+        # Exit 5 (no tests collected) passes with a warning until the PostgreSQL
+        # backend lands: MarcusJellinghaus/mcp-tools-sql#29.
         run: |
           rc=0; pytest tests -m postgresql_integration -v --cov=src/mcp_tools_sql --cov-report= || rc=$?
-          if [ $rc -eq 5 ]; then echo "No tests collected — skipping"; exit 0; fi
+          if [ $rc -eq 5 ]; then echo "::warning::No postgresql_integration tests collected (PostgreSQL backend not implemented, MarcusJellinghaus/mcp-tools-sql#29)"; exit 0; fi
           exit $rc
 
       - name: Upload coverage data
@@ -240,11 +242,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
-  # MSSQL integration tests (best-effort)
+  # MSSQL integration tests (required)
   mssql-integration:
     runs-on: ubuntu-latest
     name: mssql-integration
-    continue-on-error: true
     services:
       mssql:
         image: mcr.microsoft.com/mssql/server:2022-latest
@@ -299,10 +300,7 @@ jobs:
           TEST_MSSQL_USER: sa
           TEST_MSSQL_PASSWORD: "TestPass123!"
           COVERAGE_FILE: .coverage.mssql
-        run: |
-          rc=0; pytest tests -m mssql_integration -v --cov=src/mcp_tools_sql --cov-report= || rc=$?
-          if [ $rc -eq 5 ]; then echo "No tests collected — skipping"; exit 0; fi
-          exit $rc
+        run: pytest tests -m mssql_integration -v --cov=src/mcp_tools_sql --cov-report=
 
       - name: Upload coverage data
         if: always()

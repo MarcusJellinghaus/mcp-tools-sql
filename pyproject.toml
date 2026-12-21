@@ -80,7 +80,6 @@ markers = [
     "sqlite_integration: Integration tests using SQLite",
     "mssql_integration: Integration tests using Microsoft SQL Server",
     "postgresql_integration: Integration tests using PostgreSQL",
-    "integration: General integration tests requiring external resources",
 ]
 
 # Run as `deptry src` (tools/deptry_check.sh) — src only; tests/ and tools/ are not scanned.
@@ -236,6 +235,11 @@ check_type_hints = true
 
 [tool.mcp-coder.toolkit]
 toolkit = "mcp-tools-py"
+
+[tool.mcp-coder.toolkit.mcp-tools-py]
+# Markers test@unattended excludes (bare names; replaces mcp-tools-py's defaults).
+# Read by mcp-tools-py in mcp-coder's tool env: needs 7a38380+, older ignores it.
+external-markers = ["mssql_integration", "postgresql_integration"]
 
 [tool.mcp-coder.install]
 # Extras `mcp-coder install` passes to `uv` when provisioning this repo.

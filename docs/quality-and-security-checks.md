@@ -181,9 +181,10 @@ matches the `github/codeql-action/*` prefix. Default setup itself is not detecte
 
 pytest, split by marker: `unit-tests` (no integration markers), `sqlite-integration`,
 `postgresql-integration` (Postgres 16 service container) and `mssql-integration` (SQL
-Server 2022 service container, `continue-on-error`, best-effort). Exit code 5 (no tests
-collected) counts as success for the integration jobs. See `[tool.pytest.ini_options]`
-in [`pyproject.toml`](../pyproject.toml). `.python-version` pins the local interpreter
+Server 2022 service container). Exit code 5 (no tests collected) counts as success for
+`sqlite-integration`, passes `postgresql-integration` with a `::warning::` annotation,
+and fails `mssql-integration`. See `[tool.pytest.ini_options]` in
+[`pyproject.toml`](../pyproject.toml). `.python-version` pins the local interpreter
 to 3.11, the version CI uses.
 
 ## Repo hygiene
@@ -233,12 +234,13 @@ Required status checks (names as reported by CI):
 |---|---|
 | `test` matrix | `ruff-format`, `pylint`, `ruff`, `mypy`, `no-url-deps`, `file-size` |
 | `architecture` matrix (PR-only) | `import-linter`, `tach`, `vulture`, `deptry` |
-| Jobs | `check-forbidden-folders` (PR-only), `unit-tests`, `sqlite-integration`, `postgresql-integration` |
+| Jobs | `check-forbidden-folders` (PR-only), `unit-tests`, `sqlite-integration`, `postgresql-integration`, `mssql-integration` |
 
-Do not require `mssql-integration` (`continue-on-error`) or `coverage` (reporting only).
+Do not require `coverage` (reporting only).
 
 `postgresql-integration` currently collects no tests (the PostgreSQL backend is not
-implemented; exit 5 counts as success). It stays required as a placeholder.
+implemented, #29); exit 5 passes with a `::warning::` annotation. It stays required as a
+placeholder.
 
 **Job-name rule:** required status checks must match CI job names. Matrix entries report
 under their `name`, not the job id (`test`, `architecture`). A renamed or removed job
