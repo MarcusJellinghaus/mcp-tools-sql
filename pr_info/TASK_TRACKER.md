@@ -37,9 +37,9 @@ This tracks **Feature Implementation** consisting of multiple **Tasks**.
 
 ### Step 3: Configure `external-markers`; remove the unused `integration` marker — [step_3.md](./steps/step_3.md)
 
-- [ ] Implementation (tests + production code): verify no `mark.integration` usage, remove `integration` marker, add `[tool.mcp-coder.toolkit.mcp-tools-py] external-markers` in `pyproject.toml`
-- [ ] Quality checks — fix all issues
-- [ ] Commit message prepared
+- [x] Implementation (tests + production code): verify no `mark.integration` usage, remove `integration` marker, add `[tool.mcp-coder.toolkit.mcp-tools-py] external-markers` in `pyproject.toml`
+- [x] Quality checks — fix all issues
+- [x] Commit message prepared
 
 ## Pull Request
 
