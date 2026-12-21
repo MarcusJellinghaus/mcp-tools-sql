@@ -46,9 +46,9 @@ Design decisions (KISS):
 | File | Step | Change |
 |------|------|--------|
 | `tools/ci_coverage_summary.py` | 1 | `INTEGRATION_COVERAGE_CAVEAT` → PostgreSQL part only |
-| `tests/tools/test_ci_coverage_summary.py` | 1 | Drop the `continue-on-error` assertion |
+| `tests/tools/test_ci_coverage_summary.py` | 1 | Flip the assertion to `"continue-on-error" not in rendered` |
 | `.github/workflows/ci.yml` | 1, 2 | Step 1: mssql job required; step 2: postgresql exit-5 warning |
-| `docs/quality-and-security-checks.md` | 1, 2 | Tests section, required-checks table, PostgreSQL placeholder paragraph |
+| `docs/quality-and-security-checks.md` | 1, 2 | Step 1: Tests section (final wording), required-checks table; step 2: PostgreSQL placeholder paragraph |
 | `pyproject.toml` | 3 | Add `[tool.mcp-coder.toolkit.mcp-tools-py] external-markers`; remove `integration` marker |
 
 No files or folders are created (besides these plan files).

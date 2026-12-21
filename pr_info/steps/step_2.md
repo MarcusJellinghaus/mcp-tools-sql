@@ -3,13 +3,14 @@
 ## LLM prompt
 
 > Read `pr_info/steps/summary.md`, then implement `pr_info/steps/step_2.md` exactly.
-> Step 1 is already committed. Touch only the PostgreSQL job and the two doc
-> passages named here. Run the project's checks; produce one commit.
+> Step 1 is already committed (it already wrote the Tests-section sentence about
+> the PostgreSQL warning). Touch only the PostgreSQL job and the doc passage
+> named here. Run the project's checks; produce one commit.
 
 ## WHERE
 
 - `.github/workflows/ci.yml` (job `postgresql-integration`, step `Run PostgreSQL integration tests`)
-- `docs/quality-and-security-checks.md` (Tests section, PostgreSQL placeholder paragraph)
+- `docs/quality-and-security-checks.md` (PostgreSQL placeholder paragraph only)
 
 ## WHAT
 
@@ -28,11 +29,7 @@ No Python code. No test (CI YAML is verified by the PR's CI run).
      exit $rc
    ```
    Leave `env:`, the service container and the upload step unchanged.
-2. **Docs, Tests section** — the sentence written in step 1
-   `` Exit code 5 (no tests collected) counts as success for `sqlite-integration` and `postgresql-integration` and fails `mssql-integration`. ``
-   becomes
-   `` Exit code 5 (no tests collected) counts as success for `sqlite-integration`, passes `postgresql-integration` with a `::warning::` annotation, and fails `mssql-integration`. ``
-3. **Docs, PostgreSQL placeholder paragraph** (under the required-checks table) becomes:
+2. **Docs, PostgreSQL placeholder paragraph** (under the required-checks table) becomes:
    `` `postgresql-integration` currently collects no tests (the PostgreSQL backend is not implemented, #29); exit 5 passes with a `::warning::` annotation. It stays required as a placeholder. ``
 
 ## ALGORITHM
@@ -52,4 +49,4 @@ else:       exit rc
 
 - The PostgreSQL exit-5 branch prints the `::warning::` line and the step comment points at #29.
 - `sqlite-integration` is untouched.
-- Both doc passages describe the warning.
+- The PostgreSQL placeholder paragraph describes the warning.

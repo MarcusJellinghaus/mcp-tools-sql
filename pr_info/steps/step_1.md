@@ -29,9 +29,11 @@ is unchanged; it already embeds the constant.
 
 ## HOW
 
-1. **Test** — in `test_render_step_summary_includes_caveat_and_table`, delete
-   `assert "continue-on-error" in rendered`. Keep the assertions for
-   `INTEGRATION_COVERAGE_CAVEAT` and `"postgresql_integration"`.
+1. **Test** — in `test_render_step_summary_includes_caveat_and_table`, replace
+   `assert "continue-on-error" in rendered` with
+   `assert "continue-on-error" not in rendered`. Keep the assertions for
+   `INTEGRATION_COVERAGE_CAVEAT` and `"postgresql_integration"`. The test now
+   fails against the old caveat and passes after sub-step 2.
 2. **Caveat** — replace the constant as above (drop the mssql sentence).
 3. **`ci.yml`, job `mssql-integration`:**
    - Comment `# MSSQL integration tests (best-effort)` → `# MSSQL integration tests (required)`.
@@ -45,8 +47,9 @@ is unchanged; it already embeds the constant.
 4. **Docs, Tests section** — replace
    `` (SQL Server 2022 service container, `continue-on-error`, best-effort). Exit code 5 (no tests collected) counts as success for the integration jobs. ``
    with
-   `` (SQL Server 2022 service container). Exit code 5 (no tests collected) counts as success for `sqlite-integration` and `postgresql-integration` and fails `mssql-integration`. ``
-   (re-wrap the paragraph lines as needed).
+   `` (SQL Server 2022 service container). Exit code 5 (no tests collected) counts as success for `sqlite-integration`, passes `postgresql-integration` with a `::warning::` annotation, and fails `mssql-integration`. ``
+   (re-wrap the paragraph lines as needed). This is the final wording: the
+   PostgreSQL warning itself lands in step 2, which does not touch this sentence.
 5. **Docs, required-checks table** — Jobs row becomes
    `` | Jobs | `check-forbidden-folders` (PR-only), `unit-tests`, `sqlite-integration`, `postgresql-integration`, `mssql-integration` | ``;
    the line below becomes `` Do not require `coverage` (reporting only). ``
@@ -68,6 +71,7 @@ mssql step:  pytest -m mssql_integration ...   # exit code is the step result
 
 ## Done when
 
-- The caveat no longer mentions mssql or `continue-on-error`; its test passes.
+- The caveat no longer mentions mssql or `continue-on-error`; its test asserts
+  `"continue-on-error" not in rendered` and passes.
 - `ci.yml` has no `continue-on-error` on `mssql-integration` and no exit-5 branch there.
 - The docs no longer call the mssql job best-effort or say not to require it.
