@@ -31,9 +31,9 @@ This tracks **Feature Implementation** consisting of multiple **Tasks**.
 
 ### Step 2: Warn on an empty PostgreSQL test group — [step_2.md](./steps/step_2.md)
 
-- [ ] Implementation (tests + production code): `::warning::` on exit 5 in `postgresql-integration` job with #29 comment, update PostgreSQL placeholder paragraph in docs
-- [ ] Quality checks — fix all issues
-- [ ] Commit message prepared
+- [x] Implementation (tests + production code): `::warning::` on exit 5 in `postgresql-integration` job with #29 comment, update PostgreSQL placeholder paragraph in docs
+- [x] Quality checks — fix all issues
+- [x] Commit message prepared
 
 ### Step 3: Configure `external-markers`; remove the unused `integration` marker — [step_3.md](./steps/step_3.md)
 

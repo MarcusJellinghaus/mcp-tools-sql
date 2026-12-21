@@ -239,7 +239,8 @@ Required status checks (names as reported by CI):
 Do not require `coverage` (reporting only).
 
 `postgresql-integration` currently collects no tests (the PostgreSQL backend is not
-implemented; exit 5 counts as success). It stays required as a placeholder.
+implemented, #29); exit 5 passes with a `::warning::` annotation. It stays required as a
+placeholder.
 
 **Job-name rule:** required status checks must match CI job names. Matrix entries report
 under their `name`, not the job id (`test`, `architecture`). A renamed or removed job
