@@ -114,7 +114,7 @@ def test_render_step_summary_includes_caveat_and_table() -> None:
 
     assert "## Coverage: 80%" in rendered
     assert ci_coverage_summary.INTEGRATION_COVERAGE_CAVEAT in rendered
-    assert "continue-on-error" in rendered
+    assert "continue-on-error" not in rendered
     assert "postgresql_integration" in rendered
     assert "<details>" in rendered
     assert "Per-package breakdown" in rendered

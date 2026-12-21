@@ -20,9 +20,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 INTEGRATION_COVERAGE_CAVEAT = (
-    "_The `mssql-integration` job is `continue-on-error`, so a failed run "
-    "leaves the mssql backend uncovered. No test carries "
-    "`postgresql_integration` yet, so that job contributes no data._"
+    "_No test carries `postgresql_integration` yet, so the "
+    "`postgresql-integration` job contributes no data._"
 )
 
 

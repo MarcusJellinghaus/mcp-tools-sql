@@ -25,9 +25,9 @@ This tracks **Feature Implementation** consisting of multiple **Tasks**.
 
 ### Step 1: Make `mssql-integration` required — [step_1.md](./steps/step_1.md)
 
-- [ ] Implementation (tests + production code): flip caveat test assertion, update `INTEGRATION_COVERAGE_CAVEAT`, make `mssql-integration` required in `ci.yml`, update docs Tests section and required-checks table
-- [ ] Quality checks — fix all issues
-- [ ] Commit message prepared
+- [x] Implementation (tests + production code): flip caveat test assertion, update `INTEGRATION_COVERAGE_CAVEAT`, make `mssql-integration` required in `ci.yml`, update docs Tests section and required-checks table
+- [x] Quality checks — fix all issues
+- [x] Commit message prepared
 
 ### Step 2: Warn on an empty PostgreSQL test group — [step_2.md](./steps/step_2.md)
 
